@@ -6,14 +6,7 @@
 
 ## How it works
 
-```mermaid
-flowchart LR
-    D[CPU, memory and<br/>energy usage] --> C[Clean and scale]
-    C --> K[K-Means<br/>3 groups]
-    K --> P[2D cluster chart]
-    C --> I[Isolation Forest]
-    I --> A([Unusual<br/>workloads])
-```
+<p align="center"><img src="docs/diagrams/how-it-works.png" alt="How it works: CPU, memory and energy usage, Clean and scale, K-Means 3 groups, 2D cluster chart, Isolation Forest, Unusual workloads" width="784"></p>
 
 | Question | Method |
 |---|---|
