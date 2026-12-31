@@ -1,44 +1,31 @@
-# Cloud Resource Clustering for Cloud Optimization
+# Cloud Resource Clustering
 
-This project applies **Machine Learning clustering techniques** to analyze cloud resource usage patterns and identify inefficient or anomalous systems.
+**Groups cloud workloads by how they use resources, and points out the odd ones.**
 
-## Features
-- Data preprocessing and cleaning
-- K-Means clustering for workload grouping
-- Silhouette score evaluation
-- PCA visualization of clusters
-- Anomaly detection using Isolation Forest
-- Resource inefficiency analysis
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square) ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square)
 
-## Tech Stack
-- Python
-- Scikit-learn
-- Pandas
-- NumPy
-- Seaborn / Matplotlib
+## How it works
 
-## Project Structure
-```
-cloud-clustering-project
-│
-├── cloud_clustering.py
-├── requirements.txt
-├── README.md
-└── data/
-    └── cloud_resource_allocation_dataset.csv
+```mermaid
+flowchart LR
+    D[CPU, memory and<br/>energy usage] --> C[Clean and scale]
+    C --> K[K-Means<br/>3 groups]
+    K --> P[2D cluster chart]
+    C --> I[Isolation Forest]
+    I --> A([Unusual<br/>workloads])
 ```
 
-## Installation
+| Question | Method |
+|---|---|
+| Which workloads behave alike? | K-Means |
+| Are the groups clear? | Silhouette score |
+| Which ones look wrong? | Isolation Forest (top 5%) |
+
+## Run it
+
+> 📁 **Bring your own data.** The CSV in this repo is only a placeholder. Save yours as `data/cloud_resource_allocation_dataset.csv` with the columns `CPU_Usage (%)`, `Memory_Usage (MB)`, `Energy_Consumption (Watts)` and, optionally, `Workload_Type`.
 
 ```bash
 pip install -r requirements.txt
-```
-
-## Run
-
-```bash
 python cloud_clustering.py
 ```
-
-## Author
-Tanmay Bansal
